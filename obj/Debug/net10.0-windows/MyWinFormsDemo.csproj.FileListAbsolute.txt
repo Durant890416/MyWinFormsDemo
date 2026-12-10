@@ -12,3 +12,4 @@ C:\Users\eric-wang\Desktop\C# 介面\MyWinFormsDemo\obj\Debug\net10.0-windows\re
 C:\Users\eric-wang\Desktop\C# 介面\MyWinFormsDemo\obj\Debug\net10.0-windows\MyWinFormsDemo.pdb
 C:\Users\eric-wang\Desktop\C# 介面\MyWinFormsDemo\obj\Debug\net10.0-windows\MyWinFormsDemo.genruntimeconfig.cache
 C:\Users\eric-wang\Desktop\C# 介面\MyWinFormsDemo\obj\Debug\net10.0-windows\ref\MyWinFormsDemo.dll
+C:\Users\eric-wang\Desktop\C# 介面\MyWinFormsDemo\obj\Debug\net10.0-windows\MyWinFormsDemo.sourcelink.json
