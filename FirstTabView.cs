@@ -65,6 +65,10 @@ namespace MyWinFormsDemo
                 {
                     btn.Click += (_, _) => SubmitNumber();
                 }
+                else if (text.Equals("Clear", StringComparison.OrdinalIgnoreCase))
+                {
+                    btn.Click += (_, _) => ResetInput();
+                }
             }
         }
 

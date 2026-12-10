@@ -31,6 +31,7 @@ namespace MyWinFormsDemo
             this.components = new System.ComponentModel.Container();
             this.button1 = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
+            this.button13 = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // button1
@@ -52,11 +53,21 @@ namespace MyWinFormsDemo
             this.label1.Text = "Add Number";
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
+            // button13
+            // 
+            this.button13.Location = new System.Drawing.Point(108, 370);
+            this.button13.Name = "button13";
+            this.button13.Size = new System.Drawing.Size(60, 35);
+            this.button13.TabIndex = 13;
+            this.button13.Text = "Clear";
+            this.button13.UseVisualStyleBackColor = true;
+            // 
             // FirstTabView
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(278, 451);
+            this.Controls.Add(this.button13);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.button1);
             this.ResumeLayout(false);
@@ -78,7 +89,7 @@ namespace MyWinFormsDemo
             this.button3.UseVisualStyleBackColor = true;
             this.Controls.Add(this.button3);
             this.button4 = new System.Windows.Forms.Button();
-            this.button4.Location = new System.Drawing.Point(50, 210);
+            this.button4.Location = new System.Drawing.Point(50, 180);
             this.button4.Name = "button4";
             this.button4.Size = new System.Drawing.Size(35, 35);
             this.button4.TabIndex = 0;
@@ -86,7 +97,7 @@ namespace MyWinFormsDemo
             this.button4.UseVisualStyleBackColor = true;
             this.Controls.Add(this.button4);
             this.button5 = new System.Windows.Forms.Button();
-            this.button5.Location = new System.Drawing.Point(120, 210);
+            this.button5.Location = new System.Drawing.Point(120, 180);
             this.button5.Name = "button5";
             this.button5.Size = new System.Drawing.Size(35, 35);
             this.button5.TabIndex = 0;
@@ -94,7 +105,7 @@ namespace MyWinFormsDemo
             this.button5.UseVisualStyleBackColor = true;
             this.Controls.Add(this.button5);
             this.button6 = new System.Windows.Forms.Button();
-            this.button6.Location = new System.Drawing.Point(190, 210);
+            this.button6.Location = new System.Drawing.Point(190, 180);
             this.button6.Name = "button6";
             this.button6.Size = new System.Drawing.Size(35, 35);
             this.button6.TabIndex = 0;
@@ -102,7 +113,7 @@ namespace MyWinFormsDemo
             this.button6.UseVisualStyleBackColor = true;
             this.Controls.Add(this.button6);
             this.button7 = new System.Windows.Forms.Button();
-            this.button7.Location = new System.Drawing.Point(50, 300);
+            this.button7.Location = new System.Drawing.Point(50, 240);
             this.button7.Name = "button7";
             this.button7.Size = new System.Drawing.Size(35, 35);
             this.button7.TabIndex = 0;
@@ -110,7 +121,7 @@ namespace MyWinFormsDemo
             this.button7.UseVisualStyleBackColor = true;
             this.Controls.Add(this.button7);
             this.button8 = new System.Windows.Forms.Button();
-            this.button8.Location = new System.Drawing.Point(120, 300);
+            this.button8.Location = new System.Drawing.Point(120, 240);
             this.button8.Name = "button8";
             this.button8.Size = new System.Drawing.Size(35, 35);
             this.button8.TabIndex = 0;
@@ -118,7 +129,7 @@ namespace MyWinFormsDemo
             this.button8.UseVisualStyleBackColor = true;
             this.Controls.Add(this.button8);
             this.button9 = new System.Windows.Forms.Button();
-            this.button9.Location = new System.Drawing.Point(190, 300);
+            this.button9.Location = new System.Drawing.Point(190, 240);
             this.button9.Name = "button9";
             this.button9.Size = new System.Drawing.Size(35, 35);
             this.button9.TabIndex = 0;
@@ -126,7 +137,7 @@ namespace MyWinFormsDemo
             this.button9.UseVisualStyleBackColor = true;
             this.Controls.Add(this.button9);
             this.button10 = new System.Windows.Forms.Button();
-            this.button10.Location = new System.Drawing.Point(120, 380);
+            this.button10.Location = new System.Drawing.Point(120, 300);
             this.button10.Name = "button10";
             this.button10.Size = new System.Drawing.Size(35, 35);
             this.button10.TabIndex = 0;
@@ -134,7 +145,7 @@ namespace MyWinFormsDemo
             this.button10.UseVisualStyleBackColor = true;
             this.Controls.Add(this.button10);
             this.button11 = new System.Windows.Forms.Button();
-            this.button11.Location = new System.Drawing.Point(178, 380);
+            this.button11.Location = new System.Drawing.Point(178, 370);
             this.button11.Name = "button11";
             this.button11.Size = new System.Drawing.Size(60, 35);
             this.button11.TabIndex = 0;
@@ -143,7 +154,7 @@ namespace MyWinFormsDemo
             this.Controls.Add(this.button11);
             this.button12 = new System.Windows.Forms.Button();
             this.Size = new System.Drawing.Size(280, 450);
-            this.button12.Location = new System.Drawing.Point(38, 380);
+            this.button12.Location = new System.Drawing.Point(38, 370);
             this.button12.Name = "button12";
             this.button12.Size = new System.Drawing.Size(60, 35);
             this.button12.TabIndex = 0;
@@ -167,5 +178,6 @@ namespace MyWinFormsDemo
         private System.Windows.Forms.Button button10;
         private System.Windows.Forms.Button button11;
         private System.Windows.Forms.Button button12;
+        private System.Windows.Forms.Button button13;
     }
 }

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MyWinFormsDemo")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3925d57842fcb5082934d4be6cea2ee0da491ffe")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fe27a3cbfdf1e6a00210af155a903d34d8465465")]
 [assembly: System.Reflection.AssemblyProductAttribute("MyWinFormsDemo")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MyWinFormsDemo")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
