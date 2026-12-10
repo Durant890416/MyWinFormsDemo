@@ -27,11 +27,15 @@ namespace MyWinFormsDemo
                 return;
 
             string trimmed = phoneNumber.Trim();
-            if (!_contacts.Contains(trimmed))
+            if (_contacts.Contains(trimmed))
             {
-                _contacts.Add(trimmed);
-                RefreshListBox();
+                MessageBox.Show($"此電話號碼已輸入過：{trimmed}", "重複號碼", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
             }
+
+            _contacts.Add(trimmed);
+            RefreshListBox();
+            MessageBox.Show($"已新增聯絡人：{trimmed}", "新增完成", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void DeleteSelectedContact()

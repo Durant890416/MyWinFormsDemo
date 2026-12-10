@@ -7,6 +7,8 @@ namespace MyWinFormsDemo
         public Form1()
         {
             InitializeComponent();
+            //支援實體鍵盤輸入
+            KeyPreview = true;
             SetupTabs();
         }
 
@@ -31,6 +33,18 @@ namespace MyWinFormsDemo
 
             tabControl.TabPages.Add(page1);
             tabControl.TabPages.Add(page2);
+
+            KeyDown += (_, e) =>
+            {
+                if (tabControl.SelectedTab != page1)
+                    return;
+
+                if (firstTab.HandleKeyboardInput(e.KeyCode))
+                {
+                    e.Handled = true;
+                    e.SuppressKeyPress = true;
+                }
+            };
 
             Controls.Add(tabControl);
 

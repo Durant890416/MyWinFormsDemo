@@ -17,6 +17,35 @@ namespace MyWinFormsDemo
             ResetInput();
         }
 
+        public bool HandleKeyboardInput(Keys key)
+        {
+            int keyValue = (int)key;
+
+            if (keyValue >= (int)Keys.D0 && keyValue <= (int)Keys.D9)
+            {
+                AppendDigit((keyValue - (int)Keys.D0).ToString());
+                return true;
+            }
+
+            if (keyValue >= (int)Keys.NumPad0 && keyValue <= (int)Keys.NumPad9)
+            {
+                AppendDigit((keyValue - (int)Keys.NumPad0).ToString());
+                return true;
+            }
+
+            switch (key)
+            {
+                case Keys.Back:
+                    RemoveLastDigit();
+                    return true;
+                case Keys.Enter:
+                    SubmitNumber();
+                    return true;
+            }
+
+            return false;
+        }
+
         private void BindKeypadEvents()
         {
             //保留按鈕
@@ -74,17 +103,14 @@ namespace MyWinFormsDemo
 
         private void SubmitNumber()
         {
-            bool isValidPhone = _digits.Length == MaxDigits && _digits.StartsWith("09");
-
-            if (!isValidPhone)
+            if (!PhoneNumberHelper.IsValid(_digits))
             {
                 MessageBox.Show("格式錯誤，請重新輸入", "格式錯誤", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 ResetInput();
                 return;
             }
 
-            string formatted = FormatPhoneNumber(_digits);
-            MessageBox.Show($"已確認電話號碼：{formatted}", "輸入完成", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            string formatted = PhoneNumberHelper.Format(_digits);
 
             // 通知外部（Form1）將正確號碼送到第二頁
             PhoneSubmitted?.Invoke(formatted);
@@ -102,18 +128,7 @@ namespace MyWinFormsDemo
         {
             label1.Text = string.IsNullOrEmpty(_digits)
                 ? string.Empty
-                : FormatPhoneNumber(_digits);
-        }
-
-        private static string FormatPhoneNumber(string digits)
-        {
-            if (digits.Length <= 4)
-                return digits;
-
-            if (digits.Length <= 7)
-                return $"{digits[..4]}-{digits[4..]}";
-
-            return $"{digits[..4]}-{digits[4..7]}-{digits[7..]}";
+                : PhoneNumberHelper.Format(_digits);
         }
     }
 }
