@@ -30,9 +30,8 @@ namespace MyWinFormsDemo
         {
             this.components = new System.ComponentModel.Container();
             this.label1 = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
-            this.textBox1 = new System.Windows.Forms.TextBox();
             this.button1 = new System.Windows.Forms.Button();
+            this.listBox1 = new System.Windows.Forms.ListBox();
             this.SuspendLayout();
             // 
             // label1
@@ -45,22 +44,6 @@ namespace MyWinFormsDemo
             this.label1.Text = "聯絡人";
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // label2
-            // 
-            this.label2.AutoSize = false;
-            this.label2.Location = new System.Drawing.Point(29, 110);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(220, 228);
-            this.label2.TabIndex = 1;
-            this.label2.Text = "目前無新增聯絡人";
-            // 
-            // textBox1
-            // 
-            this.textBox1.Location = new System.Drawing.Point(29, 361);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(113, 42);
-            this.textBox1.TabIndex = 2;
-            // 
             // button1
             // 
             this.button1.Location = new System.Drawing.Point(164, 350);
@@ -70,14 +53,20 @@ namespace MyWinFormsDemo
             this.button1.Text = "刪除聯絡人";
             this.button1.UseVisualStyleBackColor = true;
             // 
+            // listBox1
+            // 
+            this.listBox1.Location = new System.Drawing.Point(29, 97);
+            this.listBox1.Name = "listBox1";
+            this.listBox1.Size = new System.Drawing.Size(221, 234);
+            this.listBox1.TabIndex = 2;
+            // 
             // SecondTabView
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(384, 438);
+            this.Controls.Add(this.listBox1);
             this.Controls.Add(this.button1);
-            this.Controls.Add(this.textBox1);
-            this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
             this.ResumeLayout(false);
             this.Name = "SecondTabView";
@@ -87,8 +76,7 @@ namespace MyWinFormsDemo
         #endregion
 
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.TextBox textBox1;
         private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.ListBox listBox1;
     }
 }

@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Windows.Forms;
 
 namespace MyWinFormsDemo
@@ -13,9 +12,13 @@ namespace MyWinFormsDemo
         {
             InitializeComponent();
 
-            button1.Click += (_, _) => DeleteContactFromInput();
+            // 點選「刪除聯絡人」按鈕，直接刪除目前選取的號碼
+            button1.Click += (_, _) => DeleteSelectedContact();
 
-            RefreshDisplay();
+            // 若想「雙擊號碼直接刪除」，可保留下面這行；若怕誤刪可拿掉
+            listBox1.DoubleClick += (_, _) => DeleteSelectedContact();
+
+            RefreshListBox();
         }
 
         public void AddPhoneNumber(string phoneNumber)
@@ -27,49 +30,47 @@ namespace MyWinFormsDemo
             if (!_contacts.Contains(trimmed))
             {
                 _contacts.Add(trimmed);
-                RefreshDisplay();
+                RefreshListBox();
             }
         }
 
-        private void DeleteContactFromInput()
+        private void DeleteSelectedContact()
         {
-            string rawInput = textBox1.Text.Trim();
-            string inputDigits = NormalizeDigits(rawInput);
+            int selectedIndex = listBox1.SelectedIndex;
 
-            if (string.IsNullOrEmpty(inputDigits))
+            if (selectedIndex < 0 || selectedIndex >= _contacts.Count)
             {
-                MessageBox.Show("請先在輸入框填入要刪除的電話號碼", "提示", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("請先在清單中點選要刪除的電話號碼", "尚未選取", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
-            // 比對格式化號碼或純數字，避免使用者沒打橫線就找不到
-            int index = _contacts.FindIndex(item =>
-                item.Equals(rawInput, StringComparison.OrdinalIgnoreCase) ||
-                NormalizeDigits(item) == inputDigits);
+            string removed = _contacts[selectedIndex];
+            _contacts.RemoveAt(selectedIndex);
+            RefreshListBox();
 
-            if (index < 0)
+            MessageBox.Show($"已刪除聯絡人：{removed}", "刪除完成", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void RefreshListBox()
+        {
+            listBox1.BeginUpdate();
+            listBox1.Items.Clear();
+
+            if (_contacts.Count == 0)
             {
-                MessageBox.Show("找不到這筆聯絡人電話", "查無資料", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
+                listBox1.Items.Add("目前無新增聯絡人");
+                listBox1.Enabled = false;
+            }
+            else
+            {
+                listBox1.Enabled = true;
+                foreach (var contact in _contacts)
+                {
+                    listBox1.Items.Add(contact);
+                }
             }
 
-            _contacts.RemoveAt(index);
-            textBox1.Clear();
-            RefreshDisplay();
-            MessageBox.Show("已刪除該筆聯絡人", "刪除完成", MessageBoxButtons.OK, MessageBoxIcon.Information);
-        }
-
-        private static string NormalizeDigits(string value)
-        {
-            return new string(value.Where(char.IsDigit).ToArray());
-        }
-
-        private void RefreshDisplay()
-        {
-            // 若顯示清單的 Label 名稱不是 label2，請改成你的 Label 名稱
-            label2.Text = _contacts.Count == 0
-                ? "目前無新增聯絡人"
-                : string.Join(Environment.NewLine, _contacts);
+            listBox1.EndUpdate();
         }
     }
 }
