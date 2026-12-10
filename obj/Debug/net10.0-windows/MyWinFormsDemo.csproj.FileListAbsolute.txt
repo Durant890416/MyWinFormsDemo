@@ -1,0 +1,14 @@
+C:\Users\eric-wang\Desktop\C# 介面\MyWinFormsDemo\bin\Debug\net10.0-windows\MyWinFormsDemo.exe
+C:\Users\eric-wang\Desktop\C# 介面\MyWinFormsDemo\bin\Debug\net10.0-windows\MyWinFormsDemo.deps.json
+C:\Users\eric-wang\Desktop\C# 介面\MyWinFormsDemo\bin\Debug\net10.0-windows\MyWinFormsDemo.runtimeconfig.json
+C:\Users\eric-wang\Desktop\C# 介面\MyWinFormsDemo\bin\Debug\net10.0-windows\MyWinFormsDemo.dll
+C:\Users\eric-wang\Desktop\C# 介面\MyWinFormsDemo\bin\Debug\net10.0-windows\MyWinFormsDemo.pdb
+C:\Users\eric-wang\Desktop\C# 介面\MyWinFormsDemo\obj\Debug\net10.0-windows\MyWinFormsDemo.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\eric-wang\Desktop\C# 介面\MyWinFormsDemo\obj\Debug\net10.0-windows\MyWinFormsDemo.AssemblyInfoInputs.cache
+C:\Users\eric-wang\Desktop\C# 介面\MyWinFormsDemo\obj\Debug\net10.0-windows\MyWinFormsDemo.AssemblyInfo.cs
+C:\Users\eric-wang\Desktop\C# 介面\MyWinFormsDemo\obj\Debug\net10.0-windows\MyWinFormsDemo.csproj.CoreCompileInputs.cache
+C:\Users\eric-wang\Desktop\C# 介面\MyWinFormsDemo\obj\Debug\net10.0-windows\MyWinFormsDemo.dll
+C:\Users\eric-wang\Desktop\C# 介面\MyWinFormsDemo\obj\Debug\net10.0-windows\refint\MyWinFormsDemo.dll
+C:\Users\eric-wang\Desktop\C# 介面\MyWinFormsDemo\obj\Debug\net10.0-windows\MyWinFormsDemo.pdb
+C:\Users\eric-wang\Desktop\C# 介面\MyWinFormsDemo\obj\Debug\net10.0-windows\MyWinFormsDemo.genruntimeconfig.cache
+C:\Users\eric-wang\Desktop\C# 介面\MyWinFormsDemo\obj\Debug\net10.0-windows\ref\MyWinFormsDemo.dll
