@@ -41,6 +41,9 @@ namespace MyWinFormsDemo
                 case Keys.Enter:
                     SubmitNumber();
                     return true;
+                case Keys.Escape:
+                    ResetInput();
+                    return true;
             }
 
             return false;
