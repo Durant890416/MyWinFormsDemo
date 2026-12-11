@@ -10,12 +10,47 @@ namespace MyWinFormsDemo
     {
         private readonly List<string> _contacts = new();
 
-        private static readonly string StorageDirectory = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.Desktop),
-        "MyWinFormsDemo");
+        private static readonly string StorageDirectory = LoadStorageDirectory();
 
         private static readonly string ContactsFilePath =
             Path.Combine(StorageDirectory, "contacts.json");
+
+        private static string LoadStorageDirectory()
+        {
+            string iniFilePath = Path.Combine(
+                AppContext.BaseDirectory,
+                "MyWinFormsDemo.ini");
+
+            try
+            {
+                string configuredDirectory = IniSettingsReader.ReadValue(
+                    iniFilePath,
+                    "Storage",
+                    "Directory");
+                string expandedDirectory =
+                    Environment.ExpandEnvironmentVariables(configuredDirectory);
+
+                if (string.IsNullOrWhiteSpace(expandedDirectory))
+                    throw new InvalidDataException("Storage Directory 不可為空白。");
+
+                return Path.GetFullPath(
+                    expandedDirectory,
+                    AppContext.BaseDirectory);
+            }
+            catch (Exception ex) when (
+                ex is IOException or UnauthorizedAccessException or
+                InvalidDataException or ArgumentException or
+                NotSupportedException)
+            {
+                MessageBox.Show(
+                    $"讀取 MyWinFormsDemo.ini 失敗：{ex.Message}",
+                    "設定檔錯誤",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+
+                return Path.Combine(AppContext.BaseDirectory, "MyWinFormsDemo");
+            }
+        }
 
         public SecondTabView()
         {
